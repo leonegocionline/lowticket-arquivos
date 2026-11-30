@@ -78,6 +78,150 @@
    "sha256": "caee96ebb0a69a115cf7ab6e986eed3cb3d0446df13cf85ed152777a129b9e19",
    "file_name_display": "Operação Leitura Atenta Lite.pdf",
    "status": "v1"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "P1_missoes_1a5",
+   "path": "op-letra-certa/v2/p1-missoes-1a5-a07c2b12.pdf",
+   "bytes": 409866,
+   "sha256": "30080830377f3e36c62e601209afbd05cfbf64977ed49f32427853982165b088",
+   "file_name_display": "Material 1 – Missões 1 a 5.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "P2_missoes_6a10",
+   "path": "op-letra-certa/v2/p2-missoes-6a10-da59045c.pdf",
+   "bytes": 412019,
+   "sha256": "9151c53fcf7654420d7461b1916c5e634cce291acd604bd841109142591610f8",
+   "file_name_display": "Material 2 – Missões 6 a 10.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "P3_gabarito",
+   "path": "op-letra-certa/v2/p3-gabarito-1cefa17a.pdf",
+   "bytes": 286394,
+   "sha256": "68f49a5252373a841c1bc71613d6e2613e37c322e5eb0e790e38feaf0f970b22",
+   "file_name_display": "Material 3 – Gabarito do professor.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "P4_banco_palavras_ditados",
+   "path": "op-letra-certa/v2/p4-banco-palavras-ditados-4a9795d0.pdf",
+   "bytes": 221662,
+   "sha256": "de907792362dc1ceba2516e4a205fded5765e1080ff71df09576ce69c72b3d8a",
+   "file_name_display": "Material 4 – Banco de palavras e ditados.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "P5_caca_erros",
+   "path": "op-letra-certa/v2/p5-caca-erros-7e95bdcb.pdf",
+   "bytes": 209958,
+   "sha256": "d7f71b48670b22b8ba867073e4930433ef66245368eb14a10005fef3360c1f60",
+   "file_name_display": "Material 5 – Caça-Erros.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "B1_kit_do_agente",
+   "path": "op-letra-certa/v2/b1-kit-do-agente-49d15271.pdf",
+   "bytes": 305238,
+   "sha256": "ec27bf10a081e82b2358bf97b54150b4a30536671d0432732f24e7da083a209c",
+   "file_name_display": "Bônus 1 – Kit do Agente.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "B2_cartazes_pistas",
+   "path": "op-letra-certa/v2/b2-cartazes-pistas-e6bd8cb7.pdf",
+   "bytes": 282561,
+   "sha256": "46925bf3be42d76cdfe0860dc4cb4147d1c58220c2e63b4201c557f37cb39cff",
+   "file_name_display": "Bônus 2 – Cartazes das pistas.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "B3_bingo_ortografico",
+   "path": "op-letra-certa/v2/b3-bingo-ortografico-9566fd34.pdf",
+   "bytes": 214791,
+   "sha256": "eb1cf6f8ebd995b3010d6e901694caf277e0aeaf3597b08a45588987599db195",
+   "file_name_display": "Bônus 3 – Bingo ortográfico.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "U1_dossies_1a4",
+   "path": "op-letra-certa/v2/u1-dossies-1a4-1708462c.pdf",
+   "bytes": 289180,
+   "sha256": "889555c288ef30659cdc51451cace057c08f39b485e3764e9f3b718911f0feb4",
+   "file_name_display": "Leitura Atenta 1 – Dossiês 1 a 4.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "U2_dossies_5a8",
+   "path": "op-letra-certa/v2/u2-dossies-5a8-319f3e0a.pdf",
+   "bytes": 259568,
+   "sha256": "846f9a3d5528e22dce11de58d3b6204b1db27fcf8f4b66a696740c21ba71c231",
+   "file_name_display": "Leitura Atenta 2 – Dossiês 5 a 8.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "U3_gabarito",
+   "path": "op-letra-certa/v2/u3-gabarito-6daa2666.pdf",
+   "bytes": 243231,
+   "sha256": "4bfee95945b568a215931758c446c7e901c66b3ab7ebeaee189b01085de5f8f7",
+   "file_name_display": "Leitura Atenta 3 – Gabarito.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "U4_fichas_leitura",
+   "path": "op-letra-certa/v2/u4-fichas-leitura-17cd95f1.pdf",
+   "bytes": 228694,
+   "sha256": "f3d1f960e03b3224194a3634a697beb11d1629bd8e8bfb7ddb5cfad696de6050",
+   "file_name_display": "Leitura Atenta 4 – Fichas de leitura.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "U5_mural_inferencias",
+   "path": "op-letra-certa/v2/u5-mural-inferencias-4b4ba285.pdf",
+   "bytes": 310214,
+   "sha256": "d015e8586bdae882341c5c438f0482b398167ce84570602beb468433573a31d8",
+   "file_name_display": "Leitura Atenta 5 – Mural de inferências.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "UB1_marcadores",
+   "path": "op-letra-certa/v2/ub1-marcadores-2b83f0b0.pdf",
+   "bytes": 254650,
+   "sha256": "8a22feec90501a498bfef0cd13d34fd69bc2e78d533210e6addd8f65516ec80b",
+   "file_name_display": "Bônus Leitura 1 – Marcadores de página.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "UB2_certificado_placar",
+   "path": "op-letra-certa/v2/ub2-certificado-placar-1ed5d6ed.pdf",
+   "bytes": 119236,
+   "sha256": "5fcc6d8dfcea2a673cad694c09797e0ff6fd9a64a0ca76a7e4cc73daf1b023e1",
+   "file_name_display": "Bônus Leitura 2 – Certificado e placar.pdf",
+   "status": "v2"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "UB3_roda_de_leitura",
+   "path": "op-letra-certa/v2/ub3-roda-de-leitura-425b80fc.pdf",
+   "bytes": 198126,
+   "sha256": "96509e9a2f2f0e366ed20d9ef396fe2a4ca2c936b2f34ac6ac5097b8da9e6348",
+   "file_name_display": "Bônus Leitura 3 – Roda de leitura.pdf",
+   "status": "v2"
   }
  ]
 }
