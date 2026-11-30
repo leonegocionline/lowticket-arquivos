@@ -1,1 +1,83 @@
-{"files":[{"offer_id":"op-letra-certa-v1","file_id":"A0","path":"op-letra-certa/a0-amostra-missao-66b8aba8.pdf","bytes":367745,"sha256":"591d6fc0923a64a44147e545907da7ec940e3bca8b0c1646f66761bf5ecd8664","file_name_display":"✅ Missão de amostra – Operação Letra Certa.pdf","status":"teste"}]}
+{
+ "files": [
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "A0",
+   "path": "op-letra-certa/a0-amostra-missao-66b8aba8.pdf",
+   "bytes": 367745,
+   "sha256": "591d6fc0923a64a44147e545907da7ec940e3bca8b0c1646f66761bf5ecd8664",
+   "file_name_display": "✅ Missão de amostra – Operação Letra Certa.pdf",
+   "status": "teste"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "A0",
+   "role": "amostra",
+   "path": "op-letra-certa/a0-amostra-missao-eco-f6c21dff.pdf",
+   "bytes": 366268,
+   "sha256": "a448adc3838bb4a6a1248faca0856e57e386b3bc79336eabc4af9ad90194325f",
+   "file_name_display": "✅ Missão de amostra – Operação Letra Certa.pdf",
+   "status": "v1"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "MAIN",
+   "role": "principal",
+   "path": "op-letra-certa/operacao-letra-certa-10-missoes-79e374f3.pdf",
+   "bytes": 595954,
+   "sha256": "19025e7998c62ba8aac01bf0f4e1ec2e35dda48c928760302cd70bd2a2174fee",
+   "file_name_display": "Operação Letra Certa – 10 missões.pdf",
+   "status": "v1"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "GAB",
+   "role": "principal",
+   "path": "op-letra-certa/operacao-letra-certa-gabarito-79ed083a.pdf",
+   "bytes": 191731,
+   "sha256": "bcb06475eae2e1bafd16d03807366c5047908e978ed723bd7baa4faba4d5d216",
+   "file_name_display": "Operação Letra Certa – Gabarito.pdf",
+   "status": "v1"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "BONUS",
+   "role": "bonus",
+   "path": "op-letra-certa/bonus-kit-do-agente-f5fa6af1.pdf",
+   "bytes": 305238,
+   "sha256": "38794857222cec87c2b1d6eaba3716761bd60952b0439df5caa288ba6529fd71",
+   "file_name_display": "Bônus – Kit do agente.pdf",
+   "status": "v1"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "LITE",
+   "role": "downsell",
+   "path": "op-letra-certa/operacao-letra-certa-lite-6fb03b2d.pdf",
+   "bytes": 431642,
+   "sha256": "5838e1efb1173a833b5d703007860c88bfa0d2f412c0809626957b0a61e061d1",
+   "file_name_display": "Operação Letra Certa Lite.pdf",
+   "status": "v1"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "UP",
+   "role": "upsell",
+   "path": "op-letra-certa/operacao-leitura-atenta-ae6ba00a.pdf",
+   "bytes": 401822,
+   "sha256": "51e3237b259d017f4414114d9fc7bf06dbd0d2305a08f01f205f4b4568bca0e2",
+   "file_name_display": "Operação Leitura Atenta.pdf",
+   "status": "v1"
+  },
+  {
+   "offer_id": "op-letra-certa-v1",
+   "file_id": "UPLITE",
+   "role": "upsell_downsell",
+   "path": "op-letra-certa/operacao-leitura-atenta-lite-f989c979.pdf",
+   "bytes": 324342,
+   "sha256": "caee96ebb0a69a115cf7ab6e986eed3cb3d0446df13cf85ed152777a129b9e19",
+   "file_name_display": "Operação Leitura Atenta Lite.pdf",
+   "status": "v1"
+  }
+ ]
+}
