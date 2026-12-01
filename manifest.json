@@ -222,6 +222,177 @@
    "sha256": "96509e9a2f2f0e366ed20d9ef396fe2a4ca2c936b2f34ac6ac5097b8da9e6348",
    "file_name_display": "Bônus Leitura 3 – Roda de leitura.pdf",
    "status": "v2"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "A0_amostra",
+   "path": "trilha-das-silabas/a0-amostra-7e3db930.pdf",
+   "bytes": 128036,
+   "sha256": "33b080ea6898c5fc530a397ea6230391e5939162095c7c2872e984b018cc86c4",
+   "file_name_display": "✅ Amostra grátis – Trilha das Sílabas.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/a0-amostra-7e3db930.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "B1_kit_do_leitor",
+   "path": "trilha-das-silabas/b1-kit-do-leitor-4529c76a.pdf",
+   "bytes": 316390,
+   "sha256": "45cfef6bb4f1d8d543479d77c71f7b75ac30ee72e7d95bd5f87391175621ad9d",
+   "file_name_display": "🎁 Bônus 1 – Kit do leitor.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/b1-kit-do-leitor-4529c76a.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "B2_cartazes_familias",
+   "path": "trilha-das-silabas/b2-cartazes-familias-220f1660.pdf",
+   "bytes": 236058,
+   "sha256": "a1b040bfb1f008b9a2fc5d3fc428028f7e6d3bb8f7c62c6ef4c1caee24a73a8f",
+   "file_name_display": "🎁 Bônus 2 – Cartazes das famílias silábicas.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/b2-cartazes-familias-220f1660.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "B3_bingo_silabas",
+   "path": "trilha-das-silabas/b3-bingo-silabas-dc183c55.pdf",
+   "bytes": 208098,
+   "sha256": "d8859c9a2e7e35947381f68e31b751eea2570b730d697d01a7f7f2350c57c4b2",
+   "file_name_display": "🎁 Bônus 3 – Bingo das sílabas.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/b3-bingo-silabas-dc183c55.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "L1_trilha_silabas_lite",
+   "path": "trilha-das-silabas/l1-trilha-silabas-lite-3235051d.pdf",
+   "bytes": 415374,
+   "sha256": "229d7c829dd2d58f7e53049c4b908f7fd77f752a26a2858e4435bb780f57b0fc",
+   "file_name_display": "Trilha das Sílabas Lite – 5 etapas.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/l1-trilha-silabas-lite-3235051d.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "P1_etapas_1a5",
+   "path": "trilha-das-silabas/p1-etapas-1a5-8dc678ab.pdf",
+   "bytes": 387592,
+   "sha256": "cac94bc012c54551b74f08a31195dc5fd378fc39667daae5bd21fb44f0c239de",
+   "file_name_display": "Material 1 – Etapas 1 a 5.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/p1-etapas-1a5-8dc678ab.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "P2_etapas_6a10",
+   "path": "trilha-das-silabas/p2-etapas-6a10-405cc341.pdf",
+   "bytes": 344517,
+   "sha256": "92e716f8434dd3fe857a9227c5412ec334fe7932abadc3d5e2976394f09fa1d8",
+   "file_name_display": "Material 2 – Etapas 6 a 10.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/p2-etapas-6a10-405cc341.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "P3_etapas_11a15",
+   "path": "trilha-das-silabas/p3-etapas-11a15-c5d946ac.pdf",
+   "bytes": 350307,
+   "sha256": "aaa691dd6b1e916d668d505ec3ce73ec81cca7bed6fcf5a295f5e30ecd3afcf0",
+   "file_name_display": "Material 3 – Etapas 11 a 15.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/p3-etapas-11a15-c5d946ac.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "P4_gabarito_ditado",
+   "path": "trilha-das-silabas/p4-gabarito-ditado-fd3d1ed5.pdf",
+   "bytes": 282864,
+   "sha256": "cb8444f2aface28e30287465feaf4b793a5a7d3df18c591dee15d94b15e2f962",
+   "file_name_display": "Material 4 – Gabarito, ditado e progresso.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/p4-gabarito-ditado-fd3d1ed5.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "P5_fichas_leitura",
+   "path": "trilha-das-silabas/p5-fichas-leitura-ffe250b6.pdf",
+   "bytes": 224895,
+   "sha256": "2a951ca2f19e05d9e2d716b3e2cd5fdead77284ea5efc112ae8316b66e1ac2a7",
+   "file_name_display": "Material 5 – Fichas de leitura.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/p5-fichas-leitura-ffe250b6.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "U1_textinhos_1a4",
+   "path": "trilha-das-silabas/u1-textinhos-1a4-8222dc8c.pdf",
+   "bytes": 278288,
+   "sha256": "17c1f7973ab9e0f4c2135e16070384703fd0a1817bcccbe508a07a2dba02cb77",
+   "file_name_display": "Trilha das Frases – Material 1 – Textinhos 1 a 4.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/u1-textinhos-1a4-8222dc8c.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "U2_textinhos_5a8",
+   "path": "trilha-das-silabas/u2-textinhos-5a8-5c57ba8b.pdf",
+   "bytes": 256223,
+   "sha256": "a6c6c65a81deae418d04fbad02c439dc73e4950cb2a3c5854043477d4f83d5dc",
+   "file_name_display": "Trilha das Frases – Material 2 – Textinhos 5 a 8.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/u2-textinhos-5a8-5c57ba8b.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "U3_gabarito",
+   "path": "trilha-das-silabas/u3-gabarito-3734b4d3.pdf",
+   "bytes": 228167,
+   "sha256": "e586a63b03805d3a755ae51a604880d820eef35d67aa7c2d72dfb5e915d29623",
+   "file_name_display": "Trilha das Frases – Material 3 – Gabarito.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/u3-gabarito-3734b4d3.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "U4_frases_embaralhadas",
+   "path": "trilha-das-silabas/u4-frases-embaralhadas-f45abf0d.pdf",
+   "bytes": 198740,
+   "sha256": "ddde074764362bf8c7c7ebb001915f618e5a326161cd28f76c82224f1951b44e",
+   "file_name_display": "Trilha das Frases – Material 4 – Frases embaralhadas.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/u4-frases-embaralhadas-f45abf0d.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "U5_cartoes_pistas",
+   "path": "trilha-das-silabas/u5-cartoes-pistas-6c7c0358.pdf",
+   "bytes": 303445,
+   "sha256": "49927322f89f6e68361e8cacf0f94b8583ad3edd3b6b59821807c8094cf67aa0",
+   "file_name_display": "Trilha das Frases – Material 5 – Cartões de pistas.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/u5-cartoes-pistas-6c7c0358.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "UB1_marcadores",
+   "path": "trilha-das-silabas/ub1-marcadores-256ee304.pdf",
+   "bytes": 254621,
+   "sha256": "738a5aea1cbc4c98d99797700fefe880d059bfe5fc66ccc2b5d3da5cc8fd62cf",
+   "file_name_display": "🎁 Bônus 1 – Marcadores de página.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/ub1-marcadores-256ee304.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "UB2_certificado_placar",
+   "path": "trilha-das-silabas/ub2-certificado-placar-183c5e3f.pdf",
+   "bytes": 113825,
+   "sha256": "35f7266de3db281f7d7a41e0d3f7d92b892114b269b1a8b74350f3f530461041",
+   "file_name_display": "🎁 Bônus 2 – Certificado e placar de leitura.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/ub2-certificado-placar-183c5e3f.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "UB3_roda_de_leitura",
+   "path": "trilha-das-silabas/ub3-roda-de-leitura-ed2e8c97.pdf",
+   "bytes": 197072,
+   "sha256": "61c1460e18b5cc8c893fa2549d11f847fb9ed7ebef033cf46ec63822ea1ae9b7",
+   "file_name_display": "🎁 Bônus 3 – Roda de leitura.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/ub3-roda-de-leitura-ed2e8c97.pdf"
+  },
+  {
+   "offer_id": "trilha-das-silabas",
+   "file_id": "UL_trilha_frases_lite",
+   "path": "trilha-das-silabas/ul-trilha-frases-lite-cb895781.pdf",
+   "bytes": 313307,
+   "sha256": "5e37731b1d6269f78b0ab61e602909063e9efaf8cb21bf78f8b153055421013e",
+   "file_name_display": "Trilha das Frases Lite – 4 textinhos.pdf",
+   "url": "https://leonegocionline.github.io/lowticket-arquivos/trilha-das-silabas/ul-trilha-frases-lite-cb895781.pdf"
   }
  ]
 }
