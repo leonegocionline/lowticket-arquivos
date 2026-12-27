@@ -319,7 +319,7 @@ function audio(el, src) {
   const mmss = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '';
   a.onloadedmetadata = () => info.textContent = mmss(a.duration);
   a.ontimeupdate = () => { bar.value = a.currentTime / a.duration * 1000 || 0; info.textContent = mmss(a.currentTime); };
-  a.onplay = () => { if (tocando && tocando !== a) tocando.pause(); tocando = a; bt.innerHTML = PAUSAR; };
+  a.onplay = () => { noFim = false; if (tocando && tocando !== a) tocando.pause(); tocando = a; bt.innerHTML = PAUSAR; };
   a.onpause = a.onended = () => bt.innerHTML = TOCAR;
   a.onerror = () => info.textContent = 'Áudio indisponível';
   bt.onclick = () => a.paused ? a.play().catch(() => info.textContent = 'Áudio indisponível') : a.pause();
@@ -341,8 +341,10 @@ function desenha(m, previa) {
   const h = document.createElement('span'); h.className = 'h'; h.textContent = hora(m.h); el.append(h);
   $('msgs').append(el);
 }
-const desce = () => $('rolo').scrollTop = $('rolo').scrollHeight;
-function publica(m, previa) { m.h = Date.now(); S.log.push(m); desenha(m, previa); salva(); desce(); }
+let noFim = true;   // se a pessoa subiu para reler ou ouvir, a tela não rola sozinha
+$('rolo').addEventListener('scroll', () => { const e = $('rolo'); noFim = e.scrollHeight - e.scrollTop - e.clientHeight < 80; }, { passive: true });
+const desce = () => { if (noFim) $('rolo').scrollTop = $('rolo').scrollHeight; };
+function publica(m, previa) { m.h = Date.now(); S.log.push(m); desenha(m, previa); salva(); if (m.eu) noFim = true; desce(); }
 let bolha = null;
 function digitando(tipo) {
   bolha?.remove(); bolha = null;
