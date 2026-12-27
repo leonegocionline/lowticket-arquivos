@@ -13,7 +13,7 @@
    ===================================================================== */
 const CONFIG = {
   NOME: 'Mundo Pequeno Gênio',
-  AVISO: 'Atendimento automático do Mundo Pequeno Gênio. Os materiais chegam aqui mesmo, nesta conversa.',
+  AVISO: 'Atendimento automático do Mundo Pequeno Gênio. Os materiais chegam aqui mesmo. Guardamos esta conversa e os dados que você enviar para te atender e cuidar do seu pedido.',
 
   // Pix
   PIX_CHAVE: '+5582999872051',          // formato do banco: celular com +55
@@ -24,6 +24,13 @@ const CONFIG = {
 
   // Pixel da Meta: cole só o número. Vazio = desligado.
   META_PIXEL_ID: '1214729291079233',
+
+  // Painel de conversas (X1 ENGINE > Administração > Conversas do chat). Vazio = desligado.
+  PAINEL_URL: 'https://app.x1engine.com.br',
+  FUNIL: 'brinquedos',
+
+  // Pede nome e WhatsApp depois do "sim", antes de mandar os PDFs
+  PEDIR_CONTATO: true,
 
   // Endereço que recebe os avisos (n8n, Make etc.), com o arquivo do
   // comprovante. Vazio = desligado.
@@ -175,7 +182,7 @@ const FUNIL = {
       ['Assim que fizer o Pix, me manda o comprovante aqui que eu já libero os seus *3 bônus* 🎁', 10 * MIN],
       ['Oi! Conseguiu abrir os materiais? 🧸 Já escolheu qual brinquedo vocês vão fazer primeiro?\n\nQuando fizer o Pix, me manda o comprovante por aqui 💛', 30 * MIN],
       ['Passando pra lembrar do nosso combinado: eu te mandei tudo primeiro porque *confiei em você*. 🤝\n\nQuando puder, faz o Pix e me manda o comprovante, tá bom? Os 3 bônus já estão separados aqui. 🎩', 2 * HORA],
-      ['Oi! Ainda não recebi o seu comprovante. Ficou alguma dúvida com o Pix? Tô por aqui pra te ajudar 😊', 6 * HORA],
+      ['Oi{nome}! Ainda não recebi o seu comprovante. Ficou alguma dúvida com o Pix? Tô por aqui pra te ajudar 😊', 6 * HORA],
       ['A gente ensina os nossos filhos a cumprir o que combinam, né? 💛\n\nO Pix do *Guia de Brinquedos Caseiros* ainda tá pendente. Assim que pagar, me manda o comprovante e eu libero as *100 mágicas* e os outros bônus 🎁', DIA],
       ['Último lembrete por aqui: conto com você pra concluir o pagamento que a gente combinou. Quando fizer, é só me mandar o comprovante 🙏', 0]
     ],
@@ -232,7 +239,7 @@ const FUNIL = {
       ['Assim que fizer o Pix do Brincar e Aprender, me manda o comprovante aqui, tá bom? 😊', 10 * MIN],
       ['Oi! Conseguiu abrir as atividades? 📚 Quando fizer o Pix, me manda o comprovante por aqui 💛', 30 * MIN],
       ['Passando pra lembrar do nosso combinado do *Brincar e Aprender*: te mandei tudo primeiro e o pagamento ficou pra depois, via Pix. Quando puder, me manda o comprovante, tudo bem?', 2 * HORA],
-      ['Oi! Ainda não recebi o comprovante do Brincar e Aprender. Ficou alguma dúvida com o Pix? 😊', 6 * HORA],
+      ['Oi{nome}! Ainda não recebi o comprovante do Brincar e Aprender. Ficou alguma dúvida com o Pix? 😊', 6 * HORA],
       ['Só confirmando: o Pix do *Brincar e Aprender* ainda tá pendente. Assim que pagar, me manda o comprovante por aqui 🙏', DIA],
       ['Último lembrete por aqui: conto com você pra concluir o pagamento combinado do Brincar e Aprender. Quando fizer, é só me mandar o comprovante 💛', 0]
     ],
@@ -255,6 +262,11 @@ const FUNIL = {
   }
 };
 
+const CONTATO = {
+  nome: 'Oba! 🎉 Já vou te mandar tudo. Antes, me diz o seu *primeiro nome*?',
+  zap: n => `Prazer, ${n}! 💛 E qual é o seu *WhatsApp com DDD*? É pra eu falar com você sobre o seu pedido, caso esta página feche.`,
+  zapErrado: 'Acho que faltou algum número 🤔 Me manda com o DDD, assim: *11 91234-5678*'
+};
 const COMPROVANTE_INVALIDO = 'Não consegui identificar um comprovante de pagamento na sua mensagem 🤔 Pode me enviar a foto ou o PDF do comprovante do Pix?';
 
 /* =====================================================================
@@ -276,6 +288,8 @@ let S = null;
 if (!PREVIA) try { S = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) {}
 const novo = !S || !Array.isArray(S.log) || !Array.isArray(S.fila);
 if (novo) S = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), log: [], fila: [], etapa: 'front', preco: 19.9, modo: null, i: 0, prazo: 0, utm: {}, feitos: {} };
+S.chave ||= Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+S.env ||= 0; S.passo ||= 0;
 const salva = () => { if (!PREVIA) try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} };
 const P = () => FUNIL[S.etapa];
 
@@ -300,6 +314,42 @@ async function copia(texto, bt) {
   setTimeout(() => bt.textContent = antes, 2500);
 }
 
+/* ---------- Painel de conversas ---------- */
+const PAINEL = !TESTE && CONFIG.PAINEL_URL;      // ?previa=1 aparece no painel marcado como teste
+let enviando = false, relogio = null, falhas = 0;
+const passou = n => { if (n > S.passo) S.passo = n; };
+function textoDe(m) { return m.t === 'aud' ? 'Áudio' : m.t === 'arq' ? m.nome : m.t === 'pix' ? 'Botão Pix de ' + reais(m.v) : m.x; }
+function pacote() {
+  const evs = S.log.slice(S.env, S.env + 100).map((m, k) => ({ n: S.env + k, t: m.t, eu: !!m.eu, h: m.h, x: String(textoDe(m) || '').slice(0, 2500) }));
+  return { corpo: JSON.stringify({ id: S.id, chave: S.chave, funil: CONFIG.FUNIL, teste: PREVIA, utm: S.utm, passo: S.passo, valor: S.valor || 0, valor2: S.valor2 || 0, recusou: !!S.recusou, nome: S.nome || '', zap: S.zap || '', eventos: evs }), ate: S.env + evs.length };
+}
+function agenda(ms = 1500) { if (PAINEL && !relogio) relogio = setTimeout(() => { relogio = null; sincroniza(); }, ms); }
+async function sincroniza() {
+  if (enviando) return agenda();
+  enviando = true; const p = pacote(); let ok = false;
+  try { ok = (await fetch(PAINEL + '/api/chat/sync', { method: 'POST', body: p.corpo })).ok; } catch (e) {}
+  enviando = false;
+  if (ok) { falhas = 0; S.env = p.ate; salva(); if (S.log.length > S.env) agenda(); }
+  else if (++falhas < 8) agenda(3000 * falhas);
+}
+addEventListener('pagehide', () => { if (PAINEL && S.log.length > S.env) navigator.sendBeacon(PAINEL + '/api/chat/sync', pacote().corpo); });
+function anota(x, passo) { if (passo) passou(passo); S.log.push({ t: 'ev', x, h: Date.now() }); salva(); agenda(); }
+async function enviaComprovante(f, etapa) {
+  if (!PAINEL) return;
+  let dados = f;
+  if (f.type !== 'application/pdf') try {      // reduz a foto antes de enviar
+    const b = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+    c.width = b.width * k; c.height = b.height * k; c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+    dados = await new Promise(r => c.toBlob(r, 'image/jpeg', .82)) || f;
+  } catch (e) {}
+  const corpo = await dados.arrayBuffer();
+  for (let i = 0; i < 4; i++) {
+    try { const r = await fetch(`${PAINEL}/api/chat/comprovante?id=${S.id}&chave=${S.chave}&etapa=${etapa}`, { method: 'POST', body: corpo }); if (r.ok) return; if (r.status === 413 || r.status === 415) break; } catch (e) {}
+    await new Promise(r => setTimeout(r, 3000 * (i + 1)));
+  }
+  anota('O arquivo do comprovante não chegou ao painel');
+}
+
 /* ---------- Medição ---------- */
 if (CONFIG.META_PIXEL_ID && !PREVIA) {
   !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
@@ -322,6 +372,7 @@ const TOCAR = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>', PAUSAR
 let tocando = null, ultimoAudio = null;
 function audio(el, src) {
   el.innerHTML = `<div class="aud"><button class="play" aria-label="Ouvir áudio">${TOCAR}</button><div class="meio"><input type="range" min="0" max="1000" value="0" aria-label="Posição do áudio"><small>Toque para ouvir</small></div><button class="vel" aria-label="Velocidade">1x</button></div>`;
+  const num = document.querySelectorAll('.aud').length + 1; let tocou = false;
   const a = ultimoAudio = new Audio(); a.preload = 'metadata';
   const dados = AUDIOS[src.split('/').pop()];
   a.src = dados ? URL.createObjectURL(new Blob([Uint8Array.from(atob(dados), c => c.charCodeAt(0))], { type: 'audio/mpeg' })) : src;
@@ -329,14 +380,16 @@ function audio(el, src) {
   const mmss = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '';
   a.onloadedmetadata = () => info.textContent = mmss(a.duration);
   a.ontimeupdate = () => { bar.value = a.currentTime / a.duration * 1000 || 0; info.textContent = mmss(a.currentTime); };
-  a.onplay = () => { if (a !== ultimoAudio) noFim = false; if (tocando && tocando !== a) tocando.pause(); tocando = a; bt.innerHTML = PAUSAR; };
-  a.onpause = a.onended = () => bt.innerHTML = TOCAR;
+  a.onplay = () => { if (!tocou) { tocou = 1; anota(`Deu play no áudio ${num}`, 1); } if (a !== ultimoAudio) noFim = false; if (tocando && tocando !== a) tocando.pause(); tocando = a; bt.innerHTML = PAUSAR; };
+  a.onpause = () => bt.innerHTML = TOCAR;
+  a.onended = () => { bt.innerHTML = TOCAR; if (tocou !== 2) { tocou = 2; anota(`Ouviu o áudio ${num} até o fim`, 1); } };
   a.onerror = () => info.textContent = 'Áudio indisponível';
   bt.onclick = () => a.paused ? a.play().catch(() => info.textContent = 'Áudio indisponível') : a.pause();
   bar.oninput = () => { if (a.duration) a.currentTime = bar.value / 1000 * a.duration; };
   vel.onclick = () => { a.playbackRate = { 1: 1.5, 1.5: 2, 2: 1 }[a.playbackRate]; vel.textContent = String(a.playbackRate).replace('.', ',') + 'x'; };
 }
 function desenha(m, previa) {
+  if (m.t === 'ev') return;               // anotação só para o painel
   const el = document.createElement('div'); el.className = 'b' + (m.eu ? ' eu' : '');
   if (m.t === 'msg') el.innerHTML = m.eu ? esc(m.x) : rico(m.x);
   if (m.t === 'arq') el.innerHTML = `<a class="arq" href="${esc(m.url)}" target="_blank" rel="noopener"><i>PDF</i><span>${esc(m.nome.replace(/\.pdf$/, ''))}<small>Toque para abrir</small></span></a>`;
@@ -346,15 +399,16 @@ function desenha(m, previa) {
     el.classList.add('pix');
     el.innerHTML = `<p>Pagamento por Pix</p><strong>${reais(m.v)}</strong><em>${esc(CONFIG.PIX_NOME)}${CONFIG.PIX_OBS ? ' (' + esc(CONFIG.PIX_OBS) + ')' : ''}</em><button>Copiar Pix com o valor</button><button>Copiar só a chave</button>`;
     const [x, y] = el.querySelectorAll('button');
-    x.onclick = () => copia(codigoPix(m.v), x); y.onclick = () => copia(CONFIG.PIX_CHAVE_VISIVEL, y);
+    x.onclick = () => { copia(codigoPix(m.v), x); anota('Copiou o Pix de ' + reais(m.v), 5); }; y.onclick = () => { copia(CONFIG.PIX_CHAVE_VISIVEL, y); anota('Copiou só a chave Pix', 5); };
   }
+  if (m.t === 'arq') el.querySelector('a').addEventListener('click', () => anota('Abriu o PDF: ' + m.nome.replace(/\.pdf$/, '')));
   const h = document.createElement('span'); h.className = 'h'; h.textContent = hora(m.h); el.append(h);
   $('msgs').append(el);
 }
 let noFim = true;   // se a pessoa subiu para reler ou ouvir, a tela não rola sozinha
 $('rolo').addEventListener('scroll', () => { const e = $('rolo'); noFim = e.scrollHeight - e.scrollTop - e.clientHeight < 80; }, { passive: true });
 const desce = () => { if (noFim) $('rolo').scrollTop = $('rolo').scrollHeight; };
-function publica(m, previa) { m.h = Date.now(); S.log.push(m); desenha(m, previa); salva(); if (m.eu) noFim = true; desce(); }
+function publica(m, previa) { m.h = Date.now(); S.log.push(m); desenha(m, previa); salva(); agenda(); if (m.eu) noFim = true; desce(); }
 let bolha = null;
 function digitando(tipo) {
   bolha?.remove(); bolha = null;
@@ -385,7 +439,7 @@ async function esperaAudio() {
 }
 // tempo entre a mensagem anterior e a próxima, com "digitando…" no final
 async function ritmo(m) {
-  const ant = S.log.at(-1), R = CONFIG.RITMO;
+  const ant = S.log.filter(m => m.t !== 'ev').at(-1), R = CONFIG.RITMO;
   if (ant?.t === 'aud' && !TESTE) await esperaAudio();
   let total = !ant || ant.t === 'aud' ? 1.5 : R.ENTRE_MENSAGENS;
   if (ant?.t === 'msg' && !ant.eu) total = Math.min(R.LEITURA_MAXIMA, total + ant.x.length / 100);
@@ -407,7 +461,7 @@ async function roda() {
   if (compPendente && S.modo === 'cobranca') { const f = compPendente; compPendente = null; pago(f); }
 }
 const modo = (modo, i = 0, ms = 0) => ({ t: 'modo', modo, i, ms });
-const passo = (tipo, i) => { const [x, ms] = P()[tipo][i]; return [msg(x), modo(tipo, i, ms)]; };
+const passo = (tipo, i) => { const [x, ms] = P()[tipo][i]; return [msg(x.replace('{nome}', S.nome ? ', ' + S.nome : '')), modo(tipo, i, ms)]; };
 
 /* ---------- Mensagens de acompanhamento por tempo ---------- */
 setInterval(() => {
@@ -438,7 +492,11 @@ function respondeDuvida(txt, generica) {
 }
 function entrega() {
   const p = P(), desc = S.preco < p.cheio, v = S.preco;
-  evento('InitiateCheckout', v); S.modo = null;
+  evento('InitiateCheckout', v); S.modo = null; S.recusou = false;
+  if (S.etapa === 'front') S.valor = v; else S.valor2 = v;
+  passou(S.etapa === 'front' ? 3 : 7);
+  if (S.etapa === 'front' && CONFIG.PEDIR_CONTATO && !S.zap && !S.semContato) return envia(msg(CONTATO.nome), modo('nome'));
+  passou(S.etapa === 'front' ? 4 : 7);
   envia(msg(desc ? p.aceiteDesconto : p.aceite), p.entrega,
     msg('Agora vou te enviar os dados da minha chave Pix, tá bom?'),
     msg(`*Chave Pix (celular):* ${CONFIG.PIX_CHAVE_VISIVEL}\n*Nome:* ${CONFIG.PIX_NOME}${CONFIG.PIX_OBS ? ' *(' + CONFIG.PIX_OBS + ')*' : ''}\n*Banco:* ${CONFIG.PIX_BANCO}\n*Valor:* ${reais(v)}`, 3),
@@ -447,8 +505,20 @@ function entrega() {
     msg('Caso não consiga copiar, eu vou enviar o botão do Pix: basta tocar em *copiar* e colar no app do seu banco. 😉'),
     { t: 'pix', v, d: 1 }, passo('cobranca', 0));
 }
+function contato(txt) {
+  if (S.modo === 'nome') {
+    const n = txt.replace(/^\s*(oi|ol[aá]|sim)?[\s,!.]*((o )?meu nome [eé]|me chamo|eu sou|sou|aqui [eé])?\s*(o |a )?/i, '').match(/[\p{L}'-]{2,20}/u);
+    S.nome = n && !/^(nao|não|sim|ok|pode|manda)$/i.test(n[0]) ? n[0][0].toUpperCase() + n[0].slice(1).toLowerCase() : '';
+    return envia(msg(S.nome ? CONTATO.zap(S.nome) : CONTATO.zap('você').replace('Prazer, você! 💛 E qual', 'Tudo bem! 💛 E qual')), modo('zap'));
+  }
+  let d = txt.replace(/\D/g, '').replace(/^0+/, ''); if (d.length > 11 && d.startsWith('55')) d = d.slice(2);
+  if (/^[1-9]\d(9\d{8}|[2-5]\d{7})$/.test(d)) { S.zap = d; return entrega(); }
+  if (S.tentouZap || /\b(nao|prefiro|depois)\b/.test(norm(txt))) { S.semContato = 1; anota('Não informou o WhatsApp'); return entrega(); }
+  S.tentouZap = 1; envia(msg(CONTATO.zapErrado), modo('zap'));
+}
 function decide(txt) {
   const p = P(), m = S.modo;
+  if (m === 'nome' || m === 'zap') return contato(txt);
   if (m === 'cobranca') {
     if (/chave|copiar|qual (o )?pix|cade o pix|\bvalor\b|quanto/.test(norm(txt)))
       return envia(msg('Aqui está o Pix de novo 👇'), { t: 'pix', v: S.preco, d: 1 }, modo('cobranca', 0, 10 * MIN));
@@ -459,6 +529,7 @@ function decide(txt) {
   if (c === 'ACEITE') return entrega();
   if (c === 'DUVIDA' || m === 'duvida' && c === 'NAO_ENTENDI') return respondeDuvida(txt, m !== 'duvida');
   if (c === 'RECUSA') {
+    if (S.etapa === 'front') S.recusou = true;
     if (S.preco < p.cheio) return envia(p.recusa, modo(S.etapa === 'front' ? 'recusou' : 'fimRecusa'));
     S.preco = p.desconto; return envia(msg(p.downsell, 3), modo('downsell'));
   }
@@ -467,6 +538,7 @@ function decide(txt) {
 }
 function pago(f) {
   evento('Purchase', S.preco, f); S.modo = null;
+  passou(S.etapa === 'front' ? 6 : 8); enviaComprovante(f, S.etapa); agenda();
   const p = P();
   if (S.etapa === 'front') { envia(p.pago); S.etapa = 'upsell'; S.preco = FUNIL.upsell.cheio; envia(passo('oferta', 0)); }
   else envia(p.pago, modo('fim'));
@@ -475,7 +547,7 @@ function pago(f) {
 /* ---------- Entrada do cliente ---------- */
 let espReply = null, junta = [];
 function fala(t, rapido) {
-  publica({ t: 'msg', x: t, eu: 1 }); evento('Lead');
+  passou(2); publica({ t: 'msg', x: t, eu: 1 }); evento('Lead');
   if (rodando || !S.modo) return;          // como no Leona: só conta depois que a pergunta foi feita
   junta.push(t); clearTimeout(espReply); $('chips').hidden = true;
   espReply = setTimeout(() => { const x = junta.join(' '); junta = []; espReply = null; decide(x); }, TESTE ? 50 : rapido ? 600 : 3000);
@@ -496,6 +568,8 @@ $('arquivo').onchange = e => {
 $('nome').textContent = CONFIG.NOME; $('aviso').textContent = CONFIG.AVISO; $('aviso').hidden = !CONFIG.AVISO;
 if (novo) for (const [k, v] of url) if (/^utm_|^fbclid$/.test(k)) S.utm[k] = v;
 S.log.forEach(m => desenha(m)); desce();
+if (S.log.length > S.env) agenda();
+if (novo) anota('Entrou na página'); else anota('Voltou à página');
 if (novo) envia(ABERTURA, passo('oferta', 0)); else roda();
 if (TESTE) window.__chat = { S, codigoPix, classifica };
 }
