@@ -323,7 +323,17 @@ function pacote() {
   const evs = S.log.slice(S.env, S.env + 100).map((m, k) => ({ n: S.env + k, t: m.t, eu: !!m.eu, h: m.h, x: String(textoDe(m) || '').slice(0, 2500) }));
   return { corpo: JSON.stringify({ id: S.id, chave: S.chave, funil: CONFIG.FUNIL, teste: PREVIA, utm: S.utm, passo: S.passo, valor: S.valor || 0, valor2: S.valor2 || 0, recusou: !!S.recusou, nome: S.nome || '', zap: S.zap || '', eventos: evs }), ate: S.env + evs.length };
 }
-function agenda(ms = 1500) { if (PAINEL && !relogio) relogio = setTimeout(() => { relogio = null; sincroniza(); }, ms); }
+// Robôs (como os da Meta, que visitam o link do anúncio) abrem a página e não tocam em nada.
+// Só vai para o painel quem toca, rola, digita ou fica 1 minuto com a página visível.
+const ROBO = navigator.webdriver && !/^(localhost|127\.)/.test(location.hostname) || /bot|crawl|spider|facebookexternalhit|facebookcatalog|meta-external|headless/i.test(navigator.userAgent);
+const GESTOS = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+function gente() { if (S.gente || ROBO) return; S.gente = 1; GESTOS.forEach(g => removeEventListener(g, gesto, true)); salva(); agenda(300); }
+const gesto = e => { if (e.isTrusted) gente(); };
+if (!S.gente) {
+  GESTOS.forEach(g => addEventListener(g, gesto, { capture: true, passive: true }));
+  let visivel = 0; const conta = setInterval(() => { if (!document.hidden && ++visivel >= 60) { clearInterval(conta); gente(); } }, 1000);
+}
+function agenda(ms = 1500) { if (PAINEL && S.gente && !relogio) relogio = setTimeout(() => { relogio = null; sincroniza(); }, ms); }
 async function sincroniza() {
   if (enviando) return agenda();
   enviando = true; const p = pacote(); let ok = false;
@@ -332,7 +342,7 @@ async function sincroniza() {
   if (ok) { falhas = 0; S.env = p.ate; salva(); if (S.log.length > S.env) agenda(); }
   else if (++falhas < 8) agenda(3000 * falhas);
 }
-addEventListener('pagehide', () => { if (PAINEL && S.log.length > S.env) navigator.sendBeacon(PAINEL + '/api/chat/sync', pacote().corpo); });
+addEventListener('pagehide', () => { if (PAINEL && S.gente && S.log.length > S.env) navigator.sendBeacon(PAINEL + '/api/chat/sync', pacote().corpo); });
 function anota(x, passo) { if (passo) passou(passo); S.log.push({ t: 'ev', x, h: Date.now() }); salva(); agenda(); }
 async function enviaComprovante(f, etapa) {
   if (!PAINEL) return;
