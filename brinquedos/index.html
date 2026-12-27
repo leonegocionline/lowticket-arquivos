@@ -30,7 +30,16 @@ const CONFIG = {
   WEBHOOK_URL: '',
 
   // Botões de resposta rápida acima do campo de texto
-  BOTOES: true
+  BOTOES: true,
+
+  // Ritmo da conversa, em segundos
+  RITMO: {
+    DEPOIS_DO_AUDIO: 3,      // depois que a pessoa termina de ouvir
+    AUDIO_SEM_PLAY: 20,      // se ela não der play (ou pausar), segue depois disso
+    ENTRE_MENSAGENS: 3,      // mínimo entre uma mensagem e outra
+    LEITURA_MAXIMA: 9,       // depois de textos longos, espera até isso
+    ENTRE_PDFS: 1.5
+  }
 };
 </script>
 
@@ -255,6 +264,7 @@ const COMPROVANTE_INVALIDO = 'Não consegui identificar um comprovante de pagame
 const $ = id => document.getElementById(id);
 const url = new URLSearchParams(location.search);
 const TESTE = url.has('teste');            // ?teste=1 recomeça do zero e roda acelerado
+const PREVIA = TESTE || url.has('previa'); // ?previa=1 recomeça do zero no ritmo real; nenhum dos dois envia dados para a Meta
 const CHAVE = 'chat-brinquedos-v1';
 const reais = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 const espera = ms => new Promise(r => setTimeout(r, TESTE ? Math.min(ms, 60) : ms));
@@ -263,10 +273,10 @@ const rico = s => esc(s).replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
 const hora = t => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
 let S = null;
-if (!TESTE) try { S = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) {}
+if (!PREVIA) try { S = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) {}
 const novo = !S || !Array.isArray(S.log) || !Array.isArray(S.fila);
 if (novo) S = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), log: [], fila: [], etapa: 'front', preco: 19.9, modo: null, i: 0, prazo: 0, utm: {}, feitos: {} };
-const salva = () => { if (!TESTE) try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} };
+const salva = () => { if (!PREVIA) try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} };
 const P = () => FUNIL[S.etapa];
 
 /* ---------- Pix copia e cola, já com o valor ---------- */
@@ -291,7 +301,7 @@ async function copia(texto, bt) {
 }
 
 /* ---------- Medição ---------- */
-if (CONFIG.META_PIXEL_ID && !TESTE) {   // o modo ?teste=1 não envia nada para a Meta
+if (CONFIG.META_PIXEL_ID && !PREVIA) {
   !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', CONFIG.META_PIXEL_ID); fbq('track', 'PageView');
 }
@@ -299,7 +309,7 @@ function evento(nome, valor, arquivo) {
   const chave = nome + (valor ? S.etapa : '');
   if (S.feitos[chave]) return; S.feitos[chave] = 1; salva();
   if (window.fbq) fbq('track', nome, valor ? { value: valor, currency: 'BRL', content_name: P().produto } : {}, { eventID: S.id + '-' + chave });
-  if (CONFIG.WEBHOOK_URL && !TESTE) {
+  if (CONFIG.WEBHOOK_URL && !PREVIA) {
     const d = new FormData(), o = { evento: nome, conversa: S.id, produto: P().produto, valor: valor || '', ...S.utm };
     for (const k in o) d.append(k, o[k]);
     if (arquivo) d.append('comprovante', arquivo);
@@ -309,17 +319,17 @@ function evento(nome, valor, arquivo) {
 
 /* ---------- Desenho das mensagens ---------- */
 const TOCAR = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>', PAUSAR = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-let tocando = null;
+let tocando = null, ultimoAudio = null;
 function audio(el, src) {
   el.innerHTML = `<div class="aud"><button class="play" aria-label="Ouvir áudio">${TOCAR}</button><div class="meio"><input type="range" min="0" max="1000" value="0" aria-label="Posição do áudio"><small>Toque para ouvir</small></div><button class="vel" aria-label="Velocidade">1x</button></div>`;
-  const a = new Audio(); a.preload = 'metadata';
+  const a = ultimoAudio = new Audio(); a.preload = 'metadata';
   const dados = AUDIOS[src.split('/').pop()];
   a.src = dados ? URL.createObjectURL(new Blob([Uint8Array.from(atob(dados), c => c.charCodeAt(0))], { type: 'audio/mpeg' })) : src;
   const [bt, vel] = el.querySelectorAll('button'), bar = el.querySelector('input'), info = el.querySelector('small');
   const mmss = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '';
   a.onloadedmetadata = () => info.textContent = mmss(a.duration);
   a.ontimeupdate = () => { bar.value = a.currentTime / a.duration * 1000 || 0; info.textContent = mmss(a.currentTime); };
-  a.onplay = () => { noFim = false; if (tocando && tocando !== a) tocando.pause(); tocando = a; bt.innerHTML = PAUSAR; };
+  a.onplay = () => { if (a !== ultimoAudio) noFim = false; if (tocando && tocando !== a) tocando.pause(); tocando = a; bt.innerHTML = PAUSAR; };
   a.onpause = a.onended = () => bt.innerHTML = TOCAR;
   a.onerror = () => info.textContent = 'Áudio indisponível';
   bt.onclick = () => a.paused ? a.play().catch(() => info.textContent = 'Áudio indisponível') : a.pause();
@@ -363,6 +373,26 @@ function chips() {
 }
 
 /* ---------- Fila de envio (sobrevive a recarregar a página) ---------- */
+// espera a pessoa ouvir o áudio; se ela não der play, segue depois de um tempo
+async function esperaAudio() {
+  const a = ultimoAudio, R = CONFIG.RITMO; let parado = Date.now();
+  while (a && !a.ended && !a.error) {
+    if (!a.paused) parado = Date.now();
+    else if (Date.now() - parado >= R.AUDIO_SEM_PLAY * 1000) return;
+    await new Promise(r => setTimeout(r, 250));
+  }
+  await espera(R.DEPOIS_DO_AUDIO * 1000);
+}
+// tempo entre a mensagem anterior e a próxima, com "digitando…" no final
+async function ritmo(m) {
+  const ant = S.log.at(-1), R = CONFIG.RITMO;
+  if (ant?.t === 'aud' && !TESTE) await esperaAudio();
+  let total = !ant || ant.t === 'aud' ? 1.5 : R.ENTRE_MENSAGENS;
+  if (ant?.t === 'msg' && !ant.eu) total = Math.min(R.LEITURA_MAXIMA, total + ant.x.length / 100);
+  if (ant?.t === 'arq' && m.t === 'arq') total = R.ENTRE_PDFS;
+  const digita = Math.min(total * .7, 3);
+  await espera((total - digita) * 1000); digitando(m.t); await espera(digita * 1000); digitando();
+}
 let rodando = false, compPendente = null;
 function envia(...itens) { S.fila.push(...itens.flat()); salva(); roda(); }
 async function roda() {
@@ -370,8 +400,7 @@ async function roda() {
   while (S.fila.length) {
     const m = S.fila[0];
     if (m.t === 'modo') { S.modo = m.modo; S.i = m.i || 0; S.prazo = m.ms ? Date.now() + m.ms : 0; S.fila.shift(); salva(); continue; }
-    if (S.log.length) await espera(1000 + Math.random() * 2000);
-    digitando(m.t); await espera((m.d || 1) * 1000); digitando();
+    await ritmo(m);
     S.fila.shift(); const { d, ...resto } = m; publica(resto);
   }
   rodando = false; chips();
