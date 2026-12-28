@@ -30,7 +30,7 @@ const CONFIG = {
   FUNIL: 'brinquedos',
 
   // Pede nome e WhatsApp depois do "sim", antes de mandar os PDFs
-  PEDIR_CONTATO: true,
+  PEDIR_CONTATO: false,
 
   // Endereço que recebe os avisos (n8n, Make etc.), com o arquivo do
   // comprovante. Vazio = desligado.
@@ -580,7 +580,11 @@ if (novo) for (const [k, v] of url) if (/^utm_|^fbclid$/.test(k)) S.utm[k] = v;
 S.log.forEach(m => desenha(m)); desce();
 if (S.log.length > S.env) agenda();
 if (novo) anota('Entrou na página'); else anota('Voltou à página');
-if (novo) envia(ABERTURA, passo('oferta', 0)); else roda();
+if (novo) envia(ABERTURA, passo('oferta', 0));
+else if (!CONFIG.PEDIR_CONTATO && (S.modo === 'nome' || S.modo === 'zap' || S.fila.some(m => m.modo === 'nome' || m.modo === 'zap'))) {
+  S.fila = []; anota('Voltou e recebeu os PDFs sem informar o contato'); entrega();   // parou na pergunta de nome ou WhatsApp
+}
+else roda();
 if (TESTE) window.__chat = { S, codigoPix, classifica };
 }
 </script>
